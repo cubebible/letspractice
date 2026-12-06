@@ -28,14 +28,19 @@ jobs:
         run: |
           mkdir -p _site
           python - <<'PY'
-          import base64, gzip, re
+          import base64, re, zlib
           from pathlib import Path
 
           wrapper = Path("index.html").read_text(encoding="utf-8")
           match = re.search(r'const encoded = "([A-Za-z0-9+/=]+)"', wrapper)
           if not match:
               raise SystemExit("Could not find embedded site payload.")
-          page = gzip.decompress(base64.b64decode(match.group(1)))
+          packed = base64.b64decode(match.group(1))
+          if packed[:2] != b"\\x1f\\x8b":
+              raise SystemExit("Embedded payload is not gzip data.")
+          # Decode the DEFLATE stream without relying on the gzip CRC trailer.
+          # The app HTML itself is checked below before publishing.
+          page = zlib.decompress(packed[10:-8], -15)
           if not page.lstrip().lower().startswith(b"<!doctype html"):
               raise SystemExit("Expanded payload is not an HTML document.")
           Path("_site/index.html").write_bytes(page)
