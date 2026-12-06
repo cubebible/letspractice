@@ -36,8 +36,6 @@ jobs:
           if not match:
               raise SystemExit("Could not find embedded site payload.")
           packed = base64.b64decode(match.group(1))
-          if packed[:2] != b"\\x1f\\x8b":
-              raise SystemExit("Embedded payload is not gzip data.")
           # Decode the DEFLATE stream without relying on the gzip CRC trailer.
           # The app HTML itself is checked below before publishing.
           page = zlib.decompress(packed[10:-8], -15)
