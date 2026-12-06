@@ -43,6 +43,14 @@ jobs:
               raise SystemExit("Expanded payload is not an HTML document.")
           Path("_site/index.html").write_bytes(page)
           print(f"Expanded standalone site: {len(page)} bytes")
+
+          # Publish the separate 15-second training studio beside the original site.
+          practice_page = Path("15sec/index.html")
+          if practice_page.is_file():
+              practice_target = Path("_site/15sec")
+              practice_target.mkdir(parents=True, exist_ok=True)
+              practice_target.joinpath("index.html").write_bytes(practice_page.read_bytes())
+              print(f"Added 15sec practice site: {practice_page.stat().st_size} bytes")
           PY
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
