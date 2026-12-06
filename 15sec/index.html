@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f8fc">
+<title>15초대 완성 | 3×3 큐브 훈련 스튜디오</title>
+<style>
+:root{color-scheme:light;--bg:#f6f8fc;--panel:#fff;--panel2:#edf2f8;--surface:#f1f5fa;--input:#f3f6fb;--line:#dbe2ec;--line2:rgba(25,42,65,.10);--text:#202938;--muted:#667286;--accent:#326ed5;--accentSoft:rgba(50,110,213,.11);--onAccent:#fff;--success:#16845b;--warn:#a96814;--danger:#bd4646;--cross:#3678db;--f2l:#15956c;--oll:#c17a21;--pll:#8659c8;--radius:22px;--shadow:0 6px 26px rgba(36,60,96,.055);--glow:radial-gradient(circle at 48% 40%,rgba(50,110,213,.09),transparent 65%);--aurora:linear-gradient(120deg,#3578df,#8a69cf 60%,#d66f8d)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#11151d;--panel:#1d2531;--panel2:#273243;--surface:#17202b;--input:#17202b;--line:#354254;--line2:rgba(255,255,255,.09);--text:#edf2f8;--muted:#a5b0c0;--accent:#8ab4f8;--accentSoft:rgba(138,180,248,.14);--onAccent:#102744;--success:#67d4a6;--warn:#f0bd67;--danger:#ff9292;--cross:#8ab4f8;--f2l:#67d4a6;--oll:#f0bd67;--pll:#c6a1ff;--shadow:0 8px 30px rgba(0,0,0,.25);--glow:radial-gradient(circle at 48% 40%,rgba(138,180,248,.11),transparent 65%);--aurora:linear-gradient(120deg,#8ab4f8,#c3a2ff 60%,#ff9cae)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:14px/1.55 Inter,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}header{width:min(1440px,calc(100% - 40px));margin:auto;padding:20px 2px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.brand-mark{width:32px;height:32px;border-radius:11px;background:var(--aurora);display:grid;place-items:center;color:#fff;font-weight:900;box-shadow:0 4px 14px rgba(80,110,190,.2)}header h1{margin:0;font-size:19px;font-weight:750;letter-spacing:-.5px;background:var(--aurora);color:transparent;background-clip:text}.subpill{padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:11px;color:var(--muted);font-weight:650}.grow{flex:1}.head-actions{display:flex;gap:8px}.icon-btn,.soft-btn,.primary-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 13px;font-size:12px;font-weight:650;transition:.15s}.icon-btn:hover,.soft-btn:hover{border-color:var(--accent);background:var(--accentSoft)}.primary-btn{background:var(--accent);border-color:transparent;color:var(--onAccent);box-shadow:0 3px 12px color-mix(in srgb,var(--accent) 25%,transparent)}.primary-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}main{width:min(1440px,calc(100% - 40px));margin:0 auto 42px;display:grid;grid-template-columns:344px minmax(0,1fr);gap:18px;align-items:start}.side,.workspace{display:flex;flex-direction:column;gap:16px;min-width:0}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}.card-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.card-title h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0;font-weight:800}.eyebrow{font-size:11px;font-weight:750;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}.hero{position:relative;overflow:hidden;background:var(--panel);isolation:isolate}.hero:before{content:"";position:absolute;inset:0;background:var(--glow);z-index:-1}.hero h2{font-size:21px;line-height:1.28;margin:7px 0 8px;letter-spacing:-.7px}.hero h2 strong{background:var(--aurora);color:transparent;background-clip:text}.hero p{color:var(--muted);margin:0;font-size:12px}.target-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}.target-box{padding:11px 12px;border-radius:15px;background:var(--surface);border:1px solid var(--line)}.target-box .k{font-size:10px;color:var(--muted);font-weight:700}.target-box .v{font-size:20px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;margin-top:2px}.progress-wrap{margin-top:14px}.progress-label{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);margin-bottom:6px}.progress{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}.progress>i{display:block;height:100%;width:0;background:var(--aurora);border-radius:99px;transition:width .25s}.field{margin-top:12px}.field label{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;color:var(--muted);font-size:11px;font-weight:650}.field select{width:100%;padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--text);font-size:12px}.routine-list{display:flex;flex-direction:column;gap:8px}.routine-item{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px 10px;border-radius:13px;background:var(--surface);border:1px solid var(--line2);font-size:12px}.routine-item input{accent-color:var(--accent);width:15px;height:15px}.routine-item strong{display:block;font-size:12px}.routine-item small{display:block;font-size:10px;color:var(--muted);margin-top:1px}.routine-item em{font-style:normal;color:var(--muted);font-size:10px;font-weight:700;white-space:nowrap}.routine-item.done strong{text-decoration:line-through;color:var(--muted)}.routine-foot{display:flex;justify-content:space-between;margin-top:10px;font-size:10px;color:var(--muted)}.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.mode-btn{padding:10px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);text-align:left;font-size:11px;font-weight:750}.mode-btn small{display:block;color:var(--muted);font-weight:500;font-size:10px;margin-top:3px}.mode-btn.active{border-color:var(--accent);background:var(--accentSoft);color:var(--accent)}.coach-tip{margin-top:12px;padding:12px 13px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}.coach-tip strong{font-size:12px}.coach-tip p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.6}.stats-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.stat{padding:12px 13px;border:1px solid var(--line);background:var(--panel);border-radius:16px;box-shadow:var(--shadow);min-width:0}.stat span{display:block;color:var(--muted);font-size:10px;font-weight:750}.stat strong{display:block;font-size:20px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat small{font-size:10px;color:var(--muted)}.timer-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(220px,.75fr);gap:16px;align-items:stretch}.timer-panel{padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);min-width:0}.timer-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.timer-head .label{font-size:11px;color:var(--muted);font-weight:750}.live-pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 9px;font-size:10px;font-weight:750;background:var(--accentSoft);color:var(--accent)}.live-dot{width:6px;height:6px;border-radius:50%;background:currentColor}.timer-display{text-align:center;font-size:clamp(46px,7vw,76px);font-weight:800;letter-spacing:-3px;line-height:1.15;font-variant-numeric:tabular-nums;margin:15px 0 14px}.timer-display.running{color:var(--accent)}.timer-controls{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.timer-controls button{min-width:90px}.timer-hint{text-align:center;color:var(--muted);font-size:10px;margin-top:10px}.scramble-panel{min-width:0;padding:15px;border-radius:18px;border:1px solid var(--line);background:var(--panel)}.scramble-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.scramble-top strong{font-size:11px}.scramble-text{font:600 14px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.2px;word-spacing:3px;margin:13px 0 11px;min-height:88px;color:var(--text)}.scramble-actions{display:flex;gap:7px}.scramble-actions button{flex:1}.kbd{font:10px ui-monospace,monospace;padding:3px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;color:var(--muted)}.section-note{color:var(--muted);font-size:11px;margin:0}.phase-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.phase{position:relative;text-align:left;padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--text);min-width:0;transition:.15s}.phase:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--phase)}.phase[data-phase=cross]{--phase:var(--cross)}.phase[data-phase=f2l]{--phase:var(--f2l)}.phase[data-phase=oll]{--phase:var(--oll)}.phase[data-phase=pll]{--phase:var(--pll)}.phase strong{display:block;font-size:13px;margin-left:4px}.phase .target{display:block;color:var(--muted);font-size:10px;margin:3px 0 7px 4px}.phase .actual{display:block;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;margin-left:4px}.phase.done{border-color:var(--phase);background:color-mix(in srgb,var(--phase) 9%,var(--panel))}.phase.next{outline:2px solid color-mix(in srgb,var(--accent) 32%,transparent);outline-offset:1px}.phase small{display:block;font-size:9px;color:var(--muted);margin:5px 0 0 4px}.bottom-grid{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:16px}.cube-card{background:var(--panel);overflow:hidden}.cube-area{min-height:226px;display:grid;place-items:center;position:relative;background:var(--glow)}.cube-area:after{content:"";position:absolute;bottom:13px;width:130px;height:20px;background:rgba(35,50,75,.12);filter:blur(14px);border-radius:50%}.cube-scene{width:180px;height:180px;perspective:650px;display:grid;place-items:center;touch-action:none;cursor:grab;z-index:1}.cube-scene:active{cursor:grabbing}.cube{position:relative;width:108px;height:108px;transform-style:preserve-3d;transform:rotateX(-26deg) rotateY(-36deg);transition:transform .08s linear}.cube-face{position:absolute;width:108px;height:108px;padding:4px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;background:#202632;border-radius:8px;border:2px solid #202632;backface-visibility:hidden}.cube-face i{display:block;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}.cube-front{transform:translateZ(54px)}.cube-right{transform:rotateY(90deg) translateZ(54px)}.cube-top{transform:rotateX(90deg) translateZ(54px)}.cube-legend{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:4px}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:5px}.coach-card .target-table{width:100%;border-collapse:collapse;margin-top:10px}.target-table td{padding:9px 4px;border-bottom:1px solid var(--line2);font-size:11px}.target-table td:last-child{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}.target-table tr:last-child td{border:0}.stage-dot{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:7px}.tip-list{margin:12px 0 0;padding-left:16px;color:var(--muted);font-size:11px}.tip-list li{margin:5px 0}.history-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.history-chart{display:flex;align-items:end;gap:8px;height:92px;padding:12px 4px 0;border-bottom:1px solid var(--line);margin-top:10px}.bar-col{height:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:4px;min-width:0}.bar{width:min(100%,34px);min-height:4px;border-radius:6px 6px 2px 2px;background:var(--accent);opacity:.78}.bar-col small{font-size:9px;color:var(--muted);white-space:nowrap}.history-list{display:flex;flex-direction:column;gap:6px;margin-top:12px}.history-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;background:var(--surface);font-size:11px}.history-row .index{color:var(--muted);font-size:10px}.history-row .date{color:var(--muted);font-size:10px}.history-row strong{font-variant-numeric:tabular-nums}.empty-state{text-align:center;padding:22px 10px;color:var(--muted);font-size:11px}.footer-note{text-align:center;color:var(--muted);font-size:10px;padding:8px 0 0}.badge{border-radius:99px;background:var(--accentSoft);color:var(--accent);font-size:10px;font-weight:750;padding:4px 8px}.muted{color:var(--muted)}.hidden{display:none!important}
+@media(max-width:1050px){main{grid-template-columns:310px minmax(0,1fr)}.timer-layout{grid-template-columns:1fr}.scramble-text{min-height:unset}.bottom-grid{grid-template-columns:1fr}.cube-area{min-height:190px}}
+@media(max-width:820px){main{grid-template-columns:1fr;width:calc(100% - 28px)}header{width:calc(100% - 28px)}.side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.side .hero{grid-column:1/-1}.side .routine-card{grid-column:1/-1}.workspace{gap:13px}}
+@media(max-width:560px){header{padding-top:14px}header h1{font-size:16px}.subpill{display:none}.side{display:flex}.stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}.phase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.timer-display{font-size:57px}.card{padding:15px}.history-row{grid-template-columns:22px minmax(0,1fr) auto}.history-row .date{display:none}.timer-controls button{min-width:82px;padding:8px 10px}.target-pair{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-mark">15</div>
+  <h1>15초대 완성</h1>
+  <span class="subpill">3×3 TRAINING STUDIO</span>
+  <span class="grow"></span>
+  <div class="head-actions">
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="테마 변경">☾ 다크 모드</button>
+    <a class="soft-btn" href="../" style="text-decoration:none">Cross Sprint ↗</a>
+  </div>
+</header>
+
+<main>
+  <aside class="side">
+    <section class="card hero">
+      <span class="eyebrow">YOUR NEXT PERSONAL BEST</span>
+      <h2>20초대에서<br><strong>15초대 완성까지</strong></h2>
+      <p>더 빠르게 돌리기보다, 멈추는 순간을 줄이는 훈련.</p>
+      <div class="target-pair">
+        <div class="target-box"><span class="k">현재 기준</span><div class="v" id="baselineLabel">20–22s</div></div>
+        <div class="target-box"><span class="k">목표 기록</span><div class="v" id="goalLabel">15.00s</div></div>
+      </div>
+      <div class="field">
+        <label for="baselineSelect">지금 평균 기록대</label>
+        <select id="baselineSelect">
+          <option value="21">20–22초</option><option value="23.5">22–25초</option><option value="27.5">25–30초</option><option value="32">30초 이상</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="goalSelect">이번 목표</label>
+        <select id="goalSelect">
+          <option value="15">15초대</option><option value="16">16초대</option><option value="17">17초대</option>
+        </select>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>목표까지 남은 간격</span><strong id="gapLabel">약 6.0초</strong></div>
+        <div class="progress"><i id="goalProgress"></i></div>
+      </div>
+    </section>
+
+    <section class="card routine-card">
+      <div class="card-title"><h2>오늘의 15분 루틴</h2><span class="badge" id="routineBadge">0 / 4</span></div>
+      <div class="routine-list" id="routineList">
+        <label class="routine-item"><input type="checkbox" data-routine="0"><span><strong>Cross 안정화</strong><small>바닥 크로스, 회전 최소화</small></span><em>3분</em></label>
+        <label class="routine-item"><input type="checkbox" data-routine="1"><span><strong>F2L 페어링</strong><small>한 쌍씩 멈춤 없이 연결</small></span><em>5분</em></label>
+        <label class="routine-item"><input type="checkbox" data-routine="2"><span><strong>마지막 층 인식</strong><small>2-look OLL / PLL 패턴 보기</small></span><em>3분</em></label>
+        <label class="routine-item"><input type="checkbox" data-routine="3"><span><strong>전체 풀이</strong><small>실전 템포로 3~5회</small></span><em>4분</em></label>
+      </div>
+      <div class="routine-foot"><span>완료한 항목은 오늘 브라우저에 저장돼</span><strong id="routinePercent">0%</strong></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><h2>집중 훈련 선택</h2><span class="muted" style="font-size:10px">하나를 골라 연습</span></div>
+      <div class="mode-grid">
+        <button class="mode-btn" data-mode="cross">Cross<small>3초 안에 깔끔하게</small></button>
+        <button class="mode-btn" data-mode="f2l">F2L<small>페어링 흐름 만들기</small></button>
+        <button class="mode-btn" data-mode="last">Last Layer<small>인식 후 바로 실행</small></button>
+        <button class="mode-btn active" data-mode="full">Full Solve<small>15초 페이스 연결</small></button>
+      </div>
+      <div class="coach-tip">
+        <strong id="coachTitle">오늘의 핵심: 멈춤 줄이기</strong>
+        <p id="coachText">한 번에 빠르게 돌리는 것보다 다음 조각을 미리 찾는 것이 중요해. F2L에서 다음 코너와 엣지를 미리 살펴보자.</p>
+      </div>
+    </section>
+  </aside>
+
+  <section class="workspace">
+    <div class="stats-row">
+      <div class="stat"><span>BEST</span><strong id="bestStat">—</strong><small>최고 기록</small></div>
+      <div class="stat"><span>RECENT AVG</span><strong id="avgStat">—</strong><small>최근 5회 평균</small></div>
+      <div class="stat"><span>SUB-15</span><strong id="sub15Stat">0</strong><small>15초 미만 기록</small></div>
+      <div class="stat"><span>SESSIONS</span><strong id="countStat">0</strong><small>저장된 전체 풀이</small></div>
+    </div>
+
+    <section class="card">
+      <div class="card-title"><h2>실전 스톱워치</h2><span class="badge">SPACE 키로 시작 / 정지</span></div>
+      <div class="timer-layout">
+        <div class="timer-panel">
+          <div class="timer-head"><span class="label">SOLVE TIMER</span><span class="live-pill" id="timerState"><i class="live-dot"></i> READY</span></div>
+          <div class="timer-display" id="timerDisplay">0.00</div>
+          <div class="timer-controls">
+            <button class="primary-btn" id="startBtn" type="button">시작</button>
+            <button class="soft-btn" id="resetBtn" type="button">초기화</button>
+            <button class="soft-btn" id="inspectBtn" type="button">15초 인스펙션</button>
+          </div>
+          <div class="timer-hint" id="timerHint">스페이스바 또는 시작 버튼 · 정지하면 기록이 저장돼</div>
+        </div>
+        <div class="scramble-panel">
+          <div class="scramble-top"><strong>연습용 랜덤 스크램블</strong><span class="kbd">20 MOVES</span></div>
+          <div class="scramble-text" id="scrambleText" aria-live="polite">R U R' U' F2 D L2 U2 B' R2 D' F U' L B2 U R' D2 F' L'</div>
+          <div class="scramble-actions">
+            <button class="soft-btn" id="newScrambleBtn" type="button">새 스크램블</button>
+            <button class="soft-btn" id="copyScrambleBtn" type="button">복사</button>
+          </div>
+          <p class="section-note" style="margin-top:9px">기록을 시작하기 전에 스크램블을 준비하고 큐브를 섞어줘.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><h2>15초 목표 구간</h2><span class="muted" style="font-size:10px">단계 완료를 누르면 구간 시간이 기록돼</span></div>
+      <div class="phase-grid" id="phaseGrid">
+        <button class="phase next" data-phase="cross" type="button"><strong>01 · Cross</strong><span class="target">목표 3.00초</span><span class="actual" id="split-cross">—</span><small>크로스 완료 누르기</small></button>
+        <button class="phase" data-phase="f2l" type="button"><strong>02 · F2L</strong><span class="target">목표 6.50초</span><span class="actual" id="split-f2l">—</span><small>4쌍 완료 누르기</small></button>
+        <button class="phase" data-phase="oll" type="button"><strong>03 · OLL</strong><span class="target">목표 2.50초</span><span class="actual" id="split-oll">—</span><small>방향 맞추기 완료</small></button>
+        <button class="phase" data-phase="pll" type="button"><strong>04 · PLL</strong><span class="target">목표 3.00초</span><span class="actual" id="split-pll">—</span><small>마지막 층 정렬 완료</small></button>
+      </div>
+      <p class="section-note" style="margin-top:11px" id="phaseHint">타이머를 시작한 뒤 Cross 버튼부터 순서대로 눌러줘. 마지막 PLL을 누르면 풀이가 자동 저장돼.</p>
+    </section>
+
+    <div class="bottom-grid">
+      <section class="card cube-card">
+        <div class="card-title"><h2>큐브 시각 워밍업</h2><span class="muted" style="font-size:10px">드래그해서 회전</span></div>
+        <div class="cube-area">
+          <div class="cube-scene" id="cubeScene" aria-label="드래그해서 회전하는 3D 큐브">
+            <div class="cube" id="cubeModel">
+              <div class="cube-face cube-front"><i style="background:#27aa73"></i><i style="background:#27aa73"></i><i style="background:#27aa73"></i><i style="background:#27aa73"></i><i style="background:#27aa73"></i><i style="background:#27aa73"></i><i style="background:#27aa73"></i><i style="background:#27aa73"></i><i style="background:#27aa73"></i></div>
+              <div class="cube-face cube-right"><i style="background:#e64d50"></i><i style="background:#e64d50"></i><i style="background:#e64d50"></i><i style="background:#e64d50"></i><i style="background:#e64d50"></i><i style="background:#e64d50"></i><i style="background:#e64d50"></i><i style="background:#e64d50"></i><i style="background:#e64d50"></i></div>
+              <div class="cube-face cube-top"><i style="background:#f4f4f0"></i><i style="background:#f4f4f0"></i><i style="background:#f4f4f0"></i><i style="background:#f4f4f0"></i><i style="background:#f4f4f0"></i><i style="background:#f4f4f0"></i><i style="background:#f4f4f0"></i><i style="background:#f4f4f0"></i><i style="background:#f4f4f0"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="cube-legend"><span><i class="legend-dot" style="background:#27aa73"></i>Front</span><span><i class="legend-dot" style="background:#e64d50"></i>Right</span><span><i class="legend-dot" style="background:#f4f4f0;border:1px solid #ccd0d8"></i>Up</span></div>
+        <p class="section-note" style="text-align:center;margin-top:10px">손목을 풀고 회전 방향을 머릿속으로 그려보는 연습용 모델이야.</p>
+      </section>
+
+      <section class="card coach-card">
+        <div class="card-title"><h2>15초 페이스 가이드</h2><span class="badge">훈련 기준</span></div>
+        <p class="section-note">20초대에서 시간을 줄일 때 참고할 단계별 목표야. 개인의 풀이 방식에 따라 조금씩 조정해도 좋아.</p>
+        <table class="target-table">
+          <tr><td><i class="stage-dot" style="background:var(--cross)"></i>Cross</td><td>3.00초</td></tr>
+          <tr><td><i class="stage-dot" style="background:var(--f2l)"></i>F2L</td><td>6.50초</td></tr>
+          <tr><td><i class="stage-dot" style="background:var(--oll)"></i>OLL</td><td>2.50초</td></tr>
+          <tr><td><i class="stage-dot" style="background:var(--pll)"></i>PLL</td><td>3.00초</td></tr>
+          <tr><td><strong>합계 목표</strong></td><td><strong>15.00초</strong></td></tr>
+        </table>
+        <ul class="tip-list" id="guideList">
+          <li>인스펙션 중 Cross와 첫 F2L 페어를 함께 계획해봐.</li>
+          <li>F2L에서는 다음 페어를 찾느라 멈추는 시간을 줄여봐.</li>
+          <li>마지막 층은 정확한 인식과 안정적인 실행을 먼저 만들어봐.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="history-top">
+        <div><div class="card-title" style="margin-bottom:4px"><h2>나의 풀이 기록</h2><span class="badge">이 기기에서만 저장</span></div><p class="section-note">최근 기록의 흐름을 보고 다음 연습 목표를 정해봐.</p></div>
+        <button class="soft-btn" id="clearHistoryBtn" type="button">기록 지우기</button>
+      </div>
+      <div class="history-chart" id="historyChart"><div class="empty-state" style="width:100%">아직 저장된 기록이 없어. 첫 풀이를 기록해봐.</div></div>
+      <div class="history-list" id="historyList"><div class="empty-state">스톱워치를 사용하면 여기에 기록이 쌓여.</div></div>
+    </section>
+    <div class="footer-note">기록은 브라우저의 이 기기에 저장돼. 데이터가 동기화되거나 서버로 전송되지 않아.</div>
+  </section>
+</main>
+
+<script>
+(function(){
+"use strict";
+const $ = (id) => document.getElementById(id);
+const KEYS = {solves:"sprint15-solves-v1",routine:"sprint15-routine-v1",theme:"sprint15-theme-v1",settings:"sprint15-settings-v1"};
+function read(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch(e){return fallback}}
+function write(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
+let solves=read(KEYS.solves,[]);if(!Array.isArray(solves))solves=[];
+let routine=read(KEYS.routine,[false,false,false,false]);if(!Array.isArray(routine))routine=[false,false,false,false];
+let settings=read(KEYS.settings,{baseline:"21",goal:"15"});
+let activeMode="full",running=false,startAt=0,elapsed=0,frame=0,lastSplitAt=0,phaseIndex=0,phaseSplits=[],inspectionTimer=null;
+let scramble="R U R' U' F2 D L2 U2 B' R2 D' F U' L B2 U R' D2 F' L'";
+const phases=["cross","f2l","oll","pll"];
+const phaseNames=["Cross","F2L","OLL","PLL"];
+const cues={
+ cross:{title:"Cross: 바닥에서 바로 시작하기",text:"인스펙션 중 Cross를 완성하는 순서를 먼저 그려봐. 중간에 큐브를 많이 돌리지 말고, 4개의 엣지를 한 번에 연결하는 흐름을 연습해.",tips:["Cross는 가능하면 바닥에 두고 완성해봐.","첫 F2L 페어가 어디 있는지도 인스펙션 때 확인해봐.","빠른 회전보다 멈추지 않는 풀이를 우선해봐."]},
+ f2l:{title:"F2L: 다음 페어를 미리 찾기",text:"현재 페어를 넣는 동안 다음 코너와 엣지를 눈으로 찾아봐. 페어를 완성한 뒤 큐브를 살피는 시간이 줄어들면 전체 기록도 안정되기 시작해.",tips:["한 페어씩 분리해서 천천히 정확하게 연습해봐.","큐브 회전 수를 줄일 수 있는 삽입 방향을 찾아봐.","현재 페어를 넣는 동안 다음 조각을 계속 추적해봐."]},
+ last:{title:"Last Layer: 인식부터 안정화",text:"2-look OLL과 2-look PLL을 기준으로 패턴을 빠르게 구분하는 연습을 해봐. 알고리즘을 급하게 실행하기 전에 시작 방향과 끝 상태를 확인해.",tips:["패턴을 보고 이름을 말한 뒤 알고리즘을 실행해봐.","손이 꼬이는 동작은 따로 천천히 반복해봐.","인식이 흔들리면 회전 속도를 낮추고 정확도를 높여봐."]},
+ full:{title:"오늘의 핵심: 멈춤 줄이기",text:"한 번에 빠르게 돌리는 것보다 다음 조각을 미리 찾는 것이 중요해. F2L에서 다음 코너와 엣지를 미리 살펴보자.",tips:["인스펙션 중 Cross와 첫 F2L 페어를 함께 계획해봐.","F2L에서는 다음 페어를 찾느라 멈추는 시간을 줄여봐.","마지막 층은 정확한 인식과 안정적인 실행을 먼저 만들어봐."]}
+};
+function fmt(sec){return Number(sec).toFixed(2)}
+function fmtTime(sec){return Number(sec).toFixed(2)+"s"}
+function elapsedNow(){return running?Math.max(0,(performance.now()-startAt)/1000):elapsed}
+function renderTimer(){const d=elapsedNow();$("timerDisplay").textContent=fmt(d);$("timerDisplay").classList.toggle("running",running)}
+function tick(){if(!running)return;renderTimer();frame=requestAnimationFrame(tick)}
+function setTimerState(text){$("timerState").innerHTML='<i class="live-dot"></i> '+text}
+function resetSplits(){phaseIndex=0;phaseSplits=[];lastSplitAt=0;document.querySelectorAll(".phase").forEach((el,i)=>{el.classList.toggle("next",i===0);el.classList.remove("done")});phases.forEach(p=>$("split-"+p).textContent="—");$("phaseHint").textContent="타이머를 시작한 뒤 Cross 버튼부터 순서대로 눌러줘. 마지막 PLL을 누르면 풀이가 자동 저장돼."}
+function startTimer(){
+ if(running)return;
+ if(inspectionTimer){clearInterval(inspectionTimer);inspectionTimer=null}
+ elapsed=0;phaseSplits=[];phaseIndex=0;lastSplitAt=0;resetSplits();
+ running=true;startAt=performance.now();$("startBtn").textContent="정지 · 기록 저장";$("timerHint").textContent="단계 완료 버튼을 누르면 구간 시간이 기록돼.";setTimerState("RUNNING");tick();
+}
+function stopTimer(save){
+ if(!running)return;
+ elapsed=elapsedNow();running=false;cancelAnimationFrame(frame);renderTimer();$("startBtn").textContent="시작";setTimerState("SAVED");$("timerHint").textContent="기록 저장 완료 · 새 스크램블로 다음 풀이를 준비해봐.";
+ if(save&&elapsed>0.2){const item={time:Number(elapsed.toFixed(3)),date:new Date().toISOString(),splits:phaseSplits.slice(),scramble:scramble};solves.unshift(item);solves=solves.slice(0,60);write(KEYS.solves,solves);renderStats();renderHistory()}
+}
+function beginInspection(){
+ if(running)return;
+ if(inspectionTimer){clearInterval(inspectionTimer);inspectionTimer=null;$("inspectBtn").textContent="15초 인스펙션";$("timerHint").textContent="인스펙션이 취소됐어.";return}
+ let left=15;elapsed=0;renderTimer();$("inspectBtn").textContent="취소";$("timerHint").textContent="인스펙션 "+left+"초 · Cross와 첫 페어를 계획해봐.";
+ inspectionTimer=setInterval(()=>{left--;if(left<=0){clearInterval(inspectionTimer);inspectionTimer=null;$("inspectBtn").textContent="15초 인스펙션";$("timerHint").textContent="인스펙션 종료 · 준비되면 풀이를 시작해.";setTimerState("READY");return}$("timerHint").textContent="인스펙션 "+left+"초 · Cross와 첫 페어를 계획해봐."},1000);
+}
+function recordPhase(key){
+ if(!running){$("phaseHint").textContent="먼저 스톱워치를 시작해줘.";return}
+ const index=phases.indexOf(key);
+ if(index!==phaseIndex){$("phaseHint").textContent="순서대로 기록해줘. 다음 단계는 "+phaseNames[phaseIndex]+"야.";return}
+ const now=elapsedNow(),split=now-lastSplitAt;phaseSplits.push(Number(split.toFixed(3)));lastSplitAt=now;
+ $("split-"+key).textContent=fmtTime(split);
+ const el=document.querySelector('.phase[data-phase="'+key+'"]');el.classList.remove("next");el.classList.add("done");
+ phaseIndex++;
+ if(phaseIndex<4){document.querySelector('.phase[data-phase="'+phases[phaseIndex]+'"]').classList.add("next");$("phaseHint").textContent=phaseNames[phaseIndex]+" 단계로 넘어가!";}
+ else{stopTimer(true);$("phaseHint").textContent="전체 단계 기록 완료! 저장된 기록에서 단계별 시간을 확인해봐."}
+}
+function makeScramble(){
+ const faces=["R","L","U","D","F","B"],mods=["","'","2"],opp={R:"L",L:"R",U:"D",D:"U",F:"B",B:"F"};
+ const out=[];let prev="";
+ while(out.length<20){const f=faces[Math.floor(Math.random()*faces.length)];if(f===prev||f===opp[prev])continue;out.push(f+mods[Math.floor(Math.random()*mods.length)]);prev=f}
+ return out.join(" ");
+}
+function setScramble(){scramble=makeScramble();$("scrambleText").textContent=scramble;resetSplits();if(!running){elapsed=0;renderTimer();setTimerState("READY");$("timerHint").textContent="새 스크램블 준비 완료 · 시작 버튼이나 스페이스바를 눌러봐."}}
+function renderRoutine(){
+ let count=0;
+ document.querySelectorAll("[data-routine]").forEach(box=>{const i=Number(box.dataset.routine);box.checked=!!routine[i];box.closest(".routine-item").classList.toggle("done",!!routine[i]);if(routine[i])count++});
+ $("routineBadge").textContent=count+" / 4";$("routinePercent").textContent=Math.round(count/4*100)+"%";
+}
+function renderSettings(){
+ $("baselineSelect").value=String(settings.baseline||"21");$("goalSelect").value=String(settings.goal||"15");
+ const baseline=Number(settings.baseline||21),goal=Number(settings.goal||15);
+ const avg=solves.length?solves.slice(0,5).reduce((s,x)=>s+Number(x.time||0),0)/Math.min(5,solves.length):baseline;
+ $("baselineLabel").textContent=baseline===21?"20–22s":baseline===23.5?"22–25s":baseline===27.5?"25–30s":"30s+";
+ $("goalLabel").textContent=goal.toFixed(2)+"s";
+ const gap=Math.max(0,avg-goal);$("gapLabel").textContent=gap<.01?"목표 도달!":"약 "+gap.toFixed(1)+"초";
+ $("goalProgress").style.width=Math.max(0,Math.min(100,(baseline-avg)/(baseline-goal)*100||0))+"%";
+}
+function renderStats(){
+ if(!solves.length){$("bestStat").textContent="—";$("avgStat").textContent="—";$("sub15Stat").textContent="0";$("countStat").textContent="0";renderSettings();return}
+ const times=solves.map(x=>Number(x.time)).filter(Number.isFinite),best=Math.min(...times),recent=times.slice(0,5),avg=recent.reduce((a,b)=>a+b,0)/recent.length,sub=times.filter(x=>x<15).length;
+ $("bestStat").textContent=fmt(best);$("avgStat").textContent=fmt(avg);$("sub15Stat").textContent=String(sub);$("countStat").textContent=String(times.length);renderSettings();
+}
+function renderHistory(){
+ const chart=$("historyChart"),list=$("historyList");
+ if(!solves.length){chart.innerHTML='<div class="empty-state" style="width:100%">아직 저장된 기록이 없어. 첫 풀이를 기록해봐.</div>';list.innerHTML='<div class="empty-state">스톱워치를 사용하면 여기에 기록이 쌓여.</div>';return}
+ const latest=solves.slice(0,8).reverse(),max=Math.max(25,...latest.map(x=>Number(x.time)||0));
+ chart.innerHTML=latest.map((x,i)=>{const h=Math.max(8,Number(x.time)/max*65);return '<div class="bar-col"><small>'+fmt(x.time)+'</small><div class="bar" style="height:'+h+'px"></div><small>#'+(solves.length-latest.length+i+1)+'</small></div>'}).join("");
+ list.innerHTML=solves.slice(0,5).map((x,i)=>{const d=new Date(x.date);const date=Number.isNaN(d.getTime())?"기록":(d.getMonth()+1)+"."+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");const split=x.splits&&x.splits.length?x.splits.map((v,j)=>phaseNames[j]+" "+fmt(v)+"s").join(" · "):"단계 구간 미기록";return '<div class="history-row"><span class="index">'+(i+1)+'</span><span><strong>'+fmt(x.time)+'s</strong><div class="muted" style="font-size:9px;margin-top:2px">'+split+'</div></span><span class="date">'+date+'</span><span class="badge">'+(x.time<15?"SUB-15":"SOLVE")+'</span></div>'}).join("");
+}
+function setMode(mode){
+ activeMode=mode;document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
+ const c=cues[mode]||cues.full;$("coachTitle").textContent=c.title;$("coachText").textContent=c.text;$("guideList").innerHTML=c.tips.map(t=>"<li>"+t+"</li>").join("");
+}
+function applyTheme(theme){document.documentElement.dataset.theme=theme;$("themeBtn").textContent=theme==="dark"?"☀ 라이트 모드":"☾ 다크 모드";try{localStorage.setItem(KEYS.theme,theme)}catch(e){}}
+$("themeBtn").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+$("startBtn").addEventListener("click",()=>running?stopTimer(true):startTimer());
+$("resetBtn").addEventListener("click",()=>{if(running)stopTimer(false);if(inspectionTimer){clearInterval(inspectionTimer);inspectionTimer=null}$("inspectBtn").textContent="15초 인스펙션";elapsed=0;resetSplits();renderTimer();setTimerState("READY");$("timerHint").textContent="초기화 완료 · 시작할 준비가 됐어."});
+$("inspectBtn").addEventListener("click",beginInspection);
+$("newScrambleBtn").addEventListener("click",setScramble);
+$("copyScrambleBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(scramble);$("copyScrambleBtn").textContent="복사 완료";setTimeout(()=>$("copyScrambleBtn").textContent="복사",1100)}catch(e){$("scrambleText").focus?.();window.prompt("스크램블을 복사해줘",scramble)}});
+document.querySelectorAll(".phase").forEach(b=>b.addEventListener("click",()=>recordPhase(b.dataset.phase)));
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+document.querySelectorAll("[data-routine]").forEach(b=>b.addEventListener("change",()=>{routine[Number(b.dataset.routine)]=b.checked;write(KEYS.routine,routine);renderRoutine()}));
+$("baselineSelect").addEventListener("change",e=>{settings.baseline=e.target.value;write(KEYS.settings,settings);renderSettings()});
+$("goalSelect").addEventListener("change",e=>{settings.goal=e.target.value;write(KEYS.settings,settings);renderSettings()});
+$("clearHistoryBtn").addEventListener("click",()=>{if(!solves.length)return;if(confirm("이 브라우저에 저장된 풀이 기록을 모두 지울까?")){solves=[];write(KEYS.solves,solves);renderStats();renderHistory()}});
+document.addEventListener("keydown",e=>{if(e.code!=="Space"||e.repeat)return;const tag=(e.target&&e.target.tagName||"").toLowerCase();if(["input","textarea","select","button"].includes(tag))return;e.preventDefault();running?stopTimer(true):startTimer()});
+const scene=$("cubeScene"),cube=$("cubeModel");let dragging=false,px=0,py=0,rx=-26,ry=-36;
+scene.addEventListener("pointerdown",e=>{dragging=true;px=e.clientX;py=e.clientY;scene.setPointerCapture(e.pointerId)});
+scene.addEventListener("pointermove",e=>{if(!dragging)return;ry+=(e.clientX-px)*.7;rx-=(e.clientY-py)*.7;px=e.clientX;py=e.clientY;cube.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)"});
+scene.addEventListener("pointerup",()=>dragging=false);scene.addEventListener("pointercancel",()=>dragging=false);
+let theme="light";try{theme=localStorage.getItem(KEYS.theme)||"light"}catch(e){}applyTheme(theme);renderRoutine();renderSettings();renderStats();renderHistory();setMode("full");resetSplits();
+})();
+</script>
+</body>
+</html>
