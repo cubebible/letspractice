@@ -129,7 +129,7 @@ jobs:
           # Remove a malformed inline onerror attribute that broke the card-render script.
           import re
           cfop=re.sub(r' onerror="[^"]*"','',cfop)
-          cfop=cfop.replace("$('solverPanel').style.display='block';render();","$('solverPanel').style.display='block';render();if(new URLSearchParams(location.search).get('view')==='cfop')openCFOP();")
+          cfop=cfop.replace("$('solverPanel').style.display='block';render();","$('solverPanel').style.display='block';render();openCFOP();")
           dest=root/"cfop";dest.mkdir(parents=True,exist_ok=True)
           (dest/"index.html").write_text(cfop,encoding="utf-8")
           scripts=re.findall(r'<script>(.*?)</script>',cfop,re.S)
