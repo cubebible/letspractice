@@ -52,6 +52,13 @@ jobs:
               practice_target.joinpath("index.html").write_bytes(practice_page.read_bytes())
               print(f"Added 15sec practice site: {practice_page.stat().st_size} bytes")
           PY
+          # Publish the Korean cube solver wrapper and CFOP library.
+          cube_solver_page = Path("cube-solver/index.html")
+          if cube_solver_page.is_file():
+              cube_solver_target = Path("_site/cube-solver")
+              cube_solver_target.mkdir(parents=True, exist_ok=True)
+              cube_solver_target.joinpath("index.html").write_bytes(cube_solver_page.read_bytes())
+              print(f"Added cube solver: {cube_solver_page.stat().st_size} bytes")
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
