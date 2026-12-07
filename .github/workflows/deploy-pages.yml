@@ -51,7 +51,7 @@ jobs:
               practice_target.mkdir(parents=True, exist_ok=True)
               practice_target.joinpath("index.html").write_bytes(practice_page.read_bytes())
               print(f"Added 15sec practice site: {practice_page.stat().st_size} bytes")
-          # Publish the Korean cube solver wrapper and CFOP library.
+          # Publish the Korean cube solver wrapper and CFOP library (external algorithm diagrams load from their credited public sources).
           cube_solver_page = Path("cube-solver/index.html")
           if cube_solver_page.is_file():
               cube_solver_target = Path("_site/cube-solver")
