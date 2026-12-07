@@ -122,7 +122,7 @@ jobs:
           ip.write_text(t,encoding="utf-8")
           # Copy the CFOP page, but all case diagrams now load from this deployment.
           cfop=Path("cube-solver/index.html").read_text(encoding="utf-8")
-          cfop=cfop.replace('src="https://sjdjs-max.github.io/Cube-solver/web/"','src="about:blank"')
+          cfop=cfop.replace('src="https://sjdjs-max.github.io/Cube-solver/web/"','src="../web/"')
           cfop=cfop.replace('https://raw.githubusercontent.com/andyjudson/cfop/main/cfop-app/public/assets/','../assets/')
           cfop=cfop.replace('https://logiqx.github.io/cubing-algs/img/','../assets/advanced/')
           old="current=list[+b.dataset.drill];$('drillSet').value=tab;updateDrill();setTab('drill')"
