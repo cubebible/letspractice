@@ -24,46 +24,123 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Prepare standalone site
+      - name: Prepare existing sites
         run: |
           mkdir -p _site
           python - <<'PY'
-          import base64, re, zlib
+          import base64,re,zlib
           from pathlib import Path
-
-          wrapper = Path("index.html").read_text(encoding="utf-8")
-          match = re.search(r'const encoded = "([A-Za-z0-9+/=]+)"', wrapper)
-          if not match:
-              raise SystemExit("Could not find embedded site payload.")
-          packed = base64.b64decode(match.group(1))
-          # Decode the DEFLATE stream without relying on the gzip CRC trailer.
-          # The app HTML itself is checked below before publishing.
-          page = zlib.decompress(packed[10:-8], -15)
-          if not page.lstrip().lower().startswith(b"<!doctype html"):
-              raise SystemExit("Expanded payload is not an HTML document.")
+          wrapper=Path("index.html").read_text(encoding="utf-8")
+          match=re.search(r'const encoded = "([A-Za-z0-9+/=]+)"',wrapper)
+          if not match: raise SystemExit("Missing embedded home page")
+          packed=base64.b64decode(match.group(1))
+          page=zlib.decompress(packed[10:-8],-15)
+          if not page.lstrip().lower().startswith(b"<!doctype html"): raise SystemExit("Invalid home page")
           Path("_site/index.html").write_bytes(page)
-          print(f"Expanded standalone site: {len(page)} bytes")
-
-          # Publish the separate 15-second training studio beside the original site.
-          practice_page = Path("15sec/index.html")
-          if practice_page.is_file():
-              practice_target = Path("_site/15sec")
-              practice_target.mkdir(parents=True, exist_ok=True)
-              practice_target.joinpath("index.html").write_bytes(practice_page.read_bytes())
-              print(f"Added 15sec practice site: {practice_page.stat().st_size} bytes")
-          # Publish the Korean cube solver wrapper and CFOP library (external algorithm diagrams load from their credited public sources).
-          cube_solver_page = Path("cube-solver/index.html")
-          if cube_solver_page.is_file():
-              cube_solver_target = Path("_site/cube-solver")
-              cube_solver_target.mkdir(parents=True, exist_ok=True)
-              cube_solver_target.joinpath("index.html").write_bytes(cube_solver_page.read_bytes())
-              print(f"Added cube solver: {cube_solver_page.stat().st_size} bytes")
+          p=Path("15sec/index.html")
+          if p.is_file():
+            d=Path("_site/15sec");d.mkdir(parents=True,exist_ok=True);(d/"index.html").write_bytes(p.read_bytes())
+          PY
+      - name: Build local solver and CFOP library
+        run: |
+          git clone --depth 1 https://github.com/SJDJs-max/Cube-solver.git /tmp/cube-upstream
+          git clone --depth 1 https://github.com/andyjudson/cfop.git /tmp/cfop-assets
+          git clone --depth 1 https://github.com/Logiqx/cubing-algs.git /tmp/logiqx-assets
+          mkdir -p _site/cube-solver/assets
+          cp -R /tmp/cube-upstream/web /tmp/cube-upstream/src /tmp/cube-upstream/data _site/cube-solver/
+          cp /tmp/cube-upstream/coi-sw.js _site/cube-solver/coi-sw.js
+          cp -R /tmp/cfop-assets/cfop-app/public/assets/cfop_f2l _site/cube-solver/assets/
+          cp -R /tmp/cfop-assets/cfop-app/public/assets/cfop_oll _site/cube-solver/assets/
+          cp -R /tmp/cfop-assets/cfop-app/public/assets/cfop_pll _site/cube-solver/assets/
+          cp -R /tmp/logiqx-assets/img _site/cube-solver/assets/advanced
+          cat > _site/cube-solver/index.html <<'HTML'
+          <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=./web/"><title>큐브 솔버</title></head><body><a href="./web/">큐브 솔버 열기</a><script>location.replace('./web/')</script></body></html>
+          HTML
+          python - <<'PY'
+          from pathlib import Path
+          root=Path("_site/cube-solver")
+          # Add Korean to the original app language menu and make Korean the default.
+          hp=root/"web/index.html"; h=hp.read_text(encoding="utf-8")
+          h=h.replace('<html lang="zh-CN"','<html lang="ko"')
+          h=h.replace('<button type="button" role="menuitemradio" data-language="zh" aria-checked="true">CHS</button>',
+            '<button type="button" role="menuitemradio" data-language="ko" aria-checked="true">한국어</button><button type="button" role="menuitemradio" data-language="zh" aria-checked="false">中文</button>')
+          h=h.replace('data-language="en" aria-checked="false">ENG','data-language="en" aria-checked="false">English')
+          h=h.replace('<header>','<header><button id="cbHamb" class="ghost" type="button" aria-label="메뉴 열기" style="flex:0 0 auto;font-size:20px;padding:5px 10px">☰</button>')
+          h=h.replace('</header>','</header><div id="cbShade" style="display:none;position:fixed;inset:0;background:#0008;z-index:30"></div><nav id="cbDrawer" style="display:none;position:fixed;z-index:31;left:0;top:0;bottom:0;width:min(300px,86vw);padding:22px;background:var(--panel);border-right:1px solid var(--line);box-shadow:var(--shadow)"><h2>메뉴</h2><a href="../cfop/" style="display:block;padding:14px;border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none;font-weight:600">CFOP 공식표 · Drill 연습</a></nav>')
+          h=h.replace('</body>','<script>const cbD=document.getElementById("cbDrawer"),cbS=document.getElementById("cbShade");document.getElementById("cbHamb").onclick=()=>{cbD.style.display="block";cbS.style.display="block"};cbS.onclick=()=>{cbD.style.display="none";cbS.style.display="none"};</script></body>')
+          hp.write_text(h,encoding="utf-8")
+          # Extend the existing Chinese/English translation layer with Korean.
+          ip=root/"web/i18n.mjs"; t=ip.read_text(encoding="utf-8")
+          t=t.replace("let language=localStorage.getItem('cube-language')==='en'?'en':'zh';",
+            "let language=['ko','en','zh'].includes(localStorage.getItem('cube-language'))?localStorage.getItem('cube-language'):'ko';")
+          t=t.replace("const rendered=language==='en'?english(source):source;",
+            "const rendered=language==='en'?english(source):language==='ko'?korean(source):source;")
+          t=t.replace("document.documentElement.lang=language==='en'?'en':'zh-CN';",
+            "document.documentElement.lang=language==='ko'?'ko':language==='en'?'en':'zh-CN';")
+          t=t.replace("if(language==='zh'){",
+            "if(language==='ko'){button.textContent='언어 ▾';menu.setAttribute('aria-label','언어');const k=menu.querySelector('[data-language=\"ko\"]'),z=menu.querySelector('[data-language=\"zh\"]'),e=menu.querySelector('[data-language=\"en\"]');if(k)k.textContent='한국어';if(z)z.textContent='중국어';if(e)e.textContent='영어';}else if(language==='zh'){")
+          ko=r"""
+          const koMap={
+          'Scramble':'스크램블','Random':'랜덤','WCA random':'WCA 랜덤','Solve':'해법 찾기','Extreme':'고급 탐색',
+          'Search scope':'검색 범위','Cross colors':'크로스 색상','Select all':'전체 선택','Allowed moves':'허용 회전',
+          'Face / wide / slice':'면 회전 / 와이드 / 슬라이스','Move presets':'회전 프리셋','Face':'면 회전','All':'전체',
+          'Playback speed':'재생 속도','Search settings':'검색 설정','Search effort':'탐색 강도','Target':'목표',
+          'Result limit':'결과 개수','Method':'방식','Auto':'자동','Limits & pre-solve':'제한 및 프리솔브',
+          'Rotation limit':'회전 제한','Total HTM limit':'전체 HTM 제한','Target HTM limit':'목표 HTM 제한',
+          'Cross HTM limit':'크로스 HTM 제한','Pre-solve HTM limit':'프리솔브 HTM 제한',
+          'Pre-solve':'프리솔브','Priority':'우선순위','HTM first':'HTM 우선','MCC first':'MCC 우선',
+          'Full solve':'전체 맞추기','Cross + Free pair':'크로스 + 자유 페어','XCross + Free pair':'XCross + 자유 페어',
+          'XXCross + Free pair':'XXCross + 자유 페어','Compare Cross / XC / XXC':'Cross / XC / XXC 비교',
+          'Compare ZB / CFOP; prefer ZB':'ZB / CFOP 비교 (ZB 우선)','Check a pre-solve':'프리솔브 검사',
+          'Pre-solve options':'프리솔브 옵션','Inspection':'검사 회전','Pre-solve moves':'프리솔브 회전',
+          'Search details':'탐색 상세','Cross color':'크로스 색상','Switch cross color':'크로스 색상 변경',
+          'No solution':'해법 없음','Previous solution':'이전 해법','Next solution':'다음 해법',
+          'Copy':'복사','Export':'내보내기','Copy solution':'해법 복사','Export results':'결과 내보내기',
+          'Best':'최고','Candidates':'후보 해법','Notes':'메모','Equivalent executions':'동일 해법 실행',
+          'Previous':'이전','Next':'다음','Play':'재생','Copied':'복사 완료','Pause':'일시정지',
+          'Resume':'계속','Stop':'중지','Ready':'준비','Cleared':'초기화 완료','No solution found.':'해법을 찾지 못했습니다.',
+          'Search finished':'탐색 완료','Searching':'탐색 중','In progress':'진행 중','Complete':'완료',
+          'Incomplete':'미완료','Review':'복기','Analyze solve':'해법 분석','Practice':'연습',
+          'Language':'언어','Chinese':'중국어','English':'영어','Dark mode':'다크 모드','Light mode':'라이트 모드',
+          'Click Solve to start.':'해법 찾기를 눌러 시작하세요.','Enter a scramble and select a cross color.':'스크램블을 입력하고 크로스 색상을 선택하세요.',
+          'No solution found. Try more colors, higher effort or wider limits.':'해법을 찾지 못했습니다. 색상·탐색 강도·제한을 조정해 보세요.',
+          'Global optimum not proven':'전역 최적해 미증명','Optimum not proven':'최적해 미증명',
+          'WCA random-state scramble (cubing.js)':'WCA 랜덤 상태 스크램블','WCA random-state scramble (cubing.js offline pool)':'WCA 랜덤 상태 스크램블 (오프라인 데이터)',
+          'Move progress':'회전 진행','Stage navigation':'단계 이동','Cube playback':'큐브 재생',
+          'U white · D yellow · F green · B blue · R red · L orange':'U 흰색 · D 노란색 · F 초록색 · B 파란색 · R 빨간색 · L 주황색',
+          'Cross':'크로스','Free pair':'자유 페어','F2L':'F2L','OLL':'OLL','PLL':'PLL',
+          'No regrip':'큐브 회전 없음','Extra':'추가','Multi-pair':'멀티 페어',
+          'Continue from here':'여기서 이어서 탐색','Search budget exhausted; discovered solutions retained':'탐색 한도에 도달했습니다. 찾은 해법은 보존했습니다.'
+          };
+          function korean(text){const en=english(text);return koMap[en]||en;}
+          """
+          marker="const sources=new WeakMap(), attributes=new WeakMap();"
+          if marker not in t: raise SystemExit("i18n patch point missing")
+          t=t.replace(marker,ko+"\n"+marker)
+          ip.write_text(t,encoding="utf-8")
+          # Copy the CFOP page, but all case diagrams now load from this deployment.
+          cfop=Path("cube-solver/index.html").read_text(encoding="utf-8")
+          cfop=cfop.replace('src="https://sjdjs-max.github.io/Cube-solver/web/"','src="about:blank"')
+          cfop=cfop.replace('https://raw.githubusercontent.com/andyjudson/cfop/main/cfop-app/public/assets/','../assets/')
+          cfop=cfop.replace('https://logiqx.github.io/cubing-algs/img/','../assets/advanced/')
+          old="current=list[+b.dataset.drill];$('drillSet').value=tab;updateDrill();setTab('drill')"
+          new="const selected=list[+b.dataset.drill],selectedTab=tab;setTab('drill');$('drillSet').value=selectedTab;current=selected;updateDrill()"
+          cfop=cfop.replace(old,new)
+          cfop=cfop.replace("$('solverPanel').style.display='block';render();","$('solverPanel').style.display='block';render();if(new URLSearchParams(location.search).get('view')==='cfop')openCFOP();")
+          dest=root/"cfop";dest.mkdir(parents=True,exist_ok=True)
+          (dest/"index.html").write_text(cfop,encoding="utf-8")
+          # Fail the build if a representative local image or solver entry point is missing.
+          required=[root/"web/index.html",root/"web/app.mjs",root/"src/solver.mjs",root/"data/f2l.json",
+                    root/"assets/cfop_f2l/f2l-1-1.png",root/"assets/cfop_oll/oll-1-1.png",
+                    root/"assets/cfop_pll/pll-1-1.png",root/"assets/advanced"]
+          missing=[str(x) for x in required if not x.exists()]
+          if missing: raise SystemExit("Missing published assets: "+", ".join(missing))
+          print("Local solver and CFOP image assets verified.")
           PY
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-
   deploy:
     environment:
       name: github-pages
