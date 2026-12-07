@@ -126,9 +126,15 @@ jobs:
           old="current=list[+b.dataset.drill];$('drillSet').value=tab;updateDrill();setTab('drill')"
           new="const selected=list[+b.dataset.drill],selectedTab=tab;setTab('drill');$('drillSet').value=selectedTab;current=selected;updateDrill()"
           cfop=cfop.replace(old,new)
+          # Remove a malformed inline onerror attribute that broke the card-render script.
+          import re
+          cfop=re.sub(r' onerror="[^"]*"','',cfop)
           cfop=cfop.replace("$('solverPanel').style.display='block';render();","$('solverPanel').style.display='block';render();if(new URLSearchParams(location.search).get('view')==='cfop')openCFOP();")
           dest=root/"cfop";dest.mkdir(parents=True,exist_ok=True)
           (dest/"index.html").write_text(cfop,encoding="utf-8")
+          scripts=re.findall(r'<script>(.*?)</script>',cfop,re.S)
+          if not scripts: raise SystemExit('CFOP inline script missing')
+          (dest/'cfop-inline-check.js').write_text(scripts[-1],encoding='utf-8')
           # Fail the build if a representative local image or solver entry point is missing.
           required=[root/"web/index.html",root/"web/app.mjs",root/"src/solver.mjs",root/"data/f2l.json",
                     root/"assets/cfop_f2l/f2l-1-1.png",root/"assets/cfop_oll/oll-1-1.png",
@@ -137,6 +143,9 @@ jobs:
           if missing: raise SystemExit("Missing published assets: "+", ".join(missing))
           print("Local solver and CFOP image assets verified.")
           PY
+          node --check _site/cube-solver/web/i18n.mjs
+          node --check _site/cube-solver/cfop/cfop-inline-check.js
+          rm _site/cube-solver/cfop/cfop-inline-check.js
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
