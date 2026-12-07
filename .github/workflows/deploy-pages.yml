@@ -53,6 +53,7 @@ jobs:
           cp -R /tmp/cfop-assets/cfop-app/public/assets/cfop_oll _site/cube-solver/assets/
           cp -R /tmp/cfop-assets/cfop-app/public/assets/cfop_pll _site/cube-solver/assets/
           cp -R /tmp/logiqx-assets/img _site/cube-solver/assets/advanced
+          cp /tmp/logiqx-assets/data/f2l-min.js _site/cube-solver/assets/advanced/f2l-min.js
           cat > _site/cube-solver/index.html <<'HTML'
           <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=./web/"><title>큐브 솔버</title></head><body><a href="./web/">큐브 솔버 열기</a><script>location.replace('./web/')</script></body></html>
           HTML
@@ -138,7 +139,7 @@ jobs:
           # Fail the build if a representative local image or solver entry point is missing.
           required=[root/"web/index.html",root/"web/app.mjs",root/"src/solver.mjs",root/"data/f2l.json",
                     root/"assets/cfop_f2l/f2l-1-1.png",root/"assets/cfop_oll/oll-1-1.png",
-                    root/"assets/cfop_pll/pll-1-1.png",root/"assets/advanced"]
+                    root/"assets/cfop_pll/pll-1-1.png",root/"assets/advanced/f2l-min.js"]
           missing=[str(x) for x in required if not x.exists()]
           if missing: raise SystemExit("Missing published assets: "+", ".join(missing))
           print("Local solver and CFOP image assets verified.")
